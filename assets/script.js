@@ -312,6 +312,33 @@ contact: `
 
 const DEFAULT_PAGE = "about";
 
+function addActivityQrCodes(main) {
+  main.querySelectorAll(".projects-grid .card-project").forEach((card) => {
+    const projectLink = card.querySelector(".project-actions .btn-project.primary");
+    const projectUrl = projectLink && projectLink.getAttribute("href");
+
+    if (!projectUrl) {
+      return;
+    }
+
+    const qrCode = document.createElement("img");
+    qrCode.className = "project-qr";
+    qrCode.src = "https://api.qrserver.com/v1/create-qr-code/?margin=10&data=" + encodeURIComponent(projectLink.href);
+    qrCode.setAttribute("aria-hidden", "true");
+    qrCode.loading = "lazy";
+
+    const projectTitle = card.querySelector(".font-title");
+    const projectDescription = projectTitle.nextElementSibling;
+    const projectInfo = document.createElement("div");
+    const projectText = document.createElement("div");
+    projectInfo.className = "activity-project-info";
+    projectText.className = "activity-project-text";
+    projectTitle.before(projectInfo);
+    projectInfo.append(projectText, qrCode);
+    projectText.append(projectTitle, projectDescription);
+  });
+}
+
 function loadPage(pageName) {
   const name = pageName || window.location.hash.replace("#", "") || DEFAULT_PAGE;
   const content = pages[name];
@@ -323,6 +350,10 @@ function loadPage(pageName) {
 
   const main = document.getElementById("maincontent");
   main.innerHTML = content;
+
+  if (name === "activities") {
+    addActivityQrCodes(main);
+  }
 
   if (window.location.hash !== `#${name}`) {
     window.location.hash = name;

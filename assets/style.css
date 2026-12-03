@@ -550,6 +550,27 @@ body {
     flex-wrap: wrap;
 }
 
+.activity-project-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.activity-project-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.project-qr {
+    flex: 0 0 120px;
+    display: block;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    border-radius: 12px;
+    padding: 8px;
+}
+
 .btn-project {
     display: inline-flex;
     align-items: center;
